@@ -1,0 +1,43 @@
+import { render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+import { WEDDING_INFO } from './data/wedding';
+
+describe('Wedding Invitation App', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-06T12:00:00+05:30'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('renders all six wedding scenes and exact wedding details', () => {
+    render(<App />);
+
+    expect(screen.getByText(WEDDING_INFO.heroSubtitle)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.scrollPrompt)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.blessingHeading)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: WEDDING_INFO.bride })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: WEDDING_INFO.groom })).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.dayNumber)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.monthYear)).toBeInTheDocument();
+    expect(screen.getAllByText(WEDDING_INFO.timeRange)).toHaveLength(2);
+    expect(screen.getByText(WEDDING_INFO.venueHeading)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.venueLocation)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.closingHeading)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.closingFooter)).toBeInTheDocument();
+
+    const mapsLink = screen.getByRole('link', { name: /OPEN EXACT LOCATION/i });
+    expect(mapsLink).toHaveAttribute('href', WEDDING_INFO.mapsUrl);
+    expect(mapsLink).toHaveAttribute('target', '_blank');
+    expect(mapsLink).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('displays TODAY IS THE SPECIAL DAY! when countdown reaches zero', () => {
+    vi.setSystemTime(new Date('2026-12-13T09:00:00+05:30'));
+    render(<App />);
+    expect(screen.getByText(WEDDING_INFO.countdownCompleteText)).toBeInTheDocument();
+  });
+});

@@ -1,0 +1,352 @@
+:root {
+  /* Core Palette */
+  --color-sky-deep: #15589c;
+  --color-royal-blue: #13294b;
+  --color-ivory: #faf6ee;
+  --color-gold: #c9a227;
+  --color-gold-light: #e7c96a;
+  --color-gold-dark: #8e6c12;
+  --color-vermilion: #b93822;
+  --color-jasmine: #fffdf8;
+  --color-leaf: #3f6236;
+  --color-ink: #1c150d;
+  --color-ink-muted: #4b3d2d;
+
+  /* 5 Tonal Chapters (Editorial Textured Palette) */
+  --chapter-meadow-bg: #8ea98e;
+  --chapter-ochre-bg: #c88f36;
+  --chapter-stone-bg: #7a7e84;
+  --chapter-teak-bg: #4b2d14;
+  --chapter-night-bg: #07142b;
+
+  /* Typography */
+  --font-aboreto: 'Aboreto', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--chapter-night-bg);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+main,
+section,
+footer {
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Chapter 2: Painterly Sage Botanical Meadow */
+.chapter-meadow {
+  background-color: #95ad92;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(250, 246, 238, 0.45), transparent 55%),
+    radial-gradient(circle at 80% 35%, rgba(212, 195, 154, 0.4), transparent 52%),
+    linear-gradient(180deg, #b8c4ae 0%, #8ea98e 48%, #7b987d 100%);
+}
+
+/* Chapter 3: Real Mottled Warm Ochre / Antique Gold Parchment Texture */
+.chapter-ochre {
+  background-color: #c88f36;
+  background-image: url('/images/tex-ochre.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Chapter 4: Real Weathered Cool Slate Stone Texture */
+.chapter-stone {
+  background-color: #7c8086;
+  background-image: url('/images/tex-stone.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Chapter 5: Real Dark Thanjavur Teakwood / Burl-Wood Texture */
+.chapter-teakwood {
+  background-color: #4b2d14;
+  background-image: url('/images/tex-teak.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Chapter 6: Midnight Starry Night Sky */
+.chapter-starry-night {
+  background-color: #071126;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(22, 48, 96, 0.5), transparent 62%),
+    linear-gradient(180deg, #08142c 0%, #071126 65%, #050c1b 100%);
+}
+
+/* Antique gold foil text with subtle animated light sweep */
+.gold-foil-text {
+  background: linear-gradient(
+    120deg,
+    #78570c 0%,
+    #b68a1b 24%,
+    #f6df8f 46%,
+    #b68a1b 68%,
+    #705008 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmerSweep 8s ease-in-out infinite;
+}
+
+.gold-foil-light {
+  background: linear-gradient(
+    120deg,
+    #d4af37 0%,
+    #fff0b3 32%,
+    #e7c96a 55%,
+    #fff4c8 78%,
+    #c9a227 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmerSweep 8s ease-in-out infinite;
+}
+
+/* Concentric Double-Circle Target CTA (meenaya-2 signature) */
+.concentric-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  color: #fffdf8;
+}
+
+.concentric-cta-rings {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 253, 248, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.concentric-cta-rings::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(231, 201, 106, 0.9);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.concentric-cta:hover .concentric-cta-rings {
+  transform: scale(1.08);
+  border-color: #e7c96a;
+  box-shadow: 0 0 28px rgba(231, 201, 106, 0.38);
+}
+
+.concentric-cta:hover .concentric-cta-rings::before {
+  transform: scale(0.88);
+}
+
+.concentric-cta:focus-visible {
+  outline: 2px solid #e7c96a;
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.concentric-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(231, 201, 106, 0.7);
+  background: linear-gradient(135deg, rgba(231, 201, 106, 0.2), rgba(201, 162, 39, 0.12));
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f7e4a3;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.concentric-cta:hover .concentric-cta-pill {
+  background: linear-gradient(135deg, #e7c96a, #c9a227);
+  color: #1c150d;
+}
+
+/* Countdown grid */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.45rem, 2vw, 1.2rem);
+  max-width: 490px;
+  margin: 0 auto;
+}
+
+/* Meadow twin artifacts (Kalasam & Uruli) */
+.meadow-artifacts-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .concentric-cta-pill {
+    padding: 0.75rem 1.4rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* Keyframes */
+@keyframes goldShimmerSweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  50% {
+    transform: translate3d(6%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-0.6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(0.6deg) translateY(2px);
+  }
+}
+
+@keyframes mandalaRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lampGlowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 34s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 42s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: gentleSway 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-mandala-slow {
+  animation: mandalaRotate 90s linear infinite;
+}
+
+.animate-lamp-glow {
+  animation: lampGlowPulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gold-foil-text,
+  .gold-foil-light,
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-sway,
+  .animate-mandala-slow,
+  .animate-lamp-glow {
+    animation: none !important;
+  }
+}

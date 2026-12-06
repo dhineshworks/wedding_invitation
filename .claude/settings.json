@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test *)",
+      "Bash(npm run *)",
+      "Bash(grep -E \"\\\\.png$\")",
+      "Bash(npx tsc *)",
+      "Bash(ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name,codec_type,r_frame_rate -of default=noprint_wrappers=1 \"d:/wedding web/public/home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\")",
+      "Bash(ffmpeg -y -ss 2 -i \"../home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\" -frames:v 1 -q:v 2 -vf \"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080\" hero-poster.jpg)",
+      "Bash(ffmpeg -y -i \"../home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\" -map 0:v:0 -c:v libvpx-vp9 -crf 32 -b:v 2M -maxrate 3M -bufsize 4M -an -vf \"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080\" -t 10 -movflags faststart hero.webm)",
+      "Bash(ffmpeg -y -i \"../home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\" -map 0:v:0 -c:v libx264 -crf 28 -preset fast -maxrate 3M -bufsize 6M -an -vf \"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080\" -t 10 -movflags faststart hero.mp4)",
+      "Bash(ffmpeg -y -i \"../home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\" -map 0:v:0 -c:v libvpx-vp9 -crf 32 -b:v 2M -maxrate 3M -bufsize 4M -an -vf \"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080\" -movflags faststart hero.webm)",
+      "Bash(ffmpeg -y -i \"../home page video/Camera_exploring_Dravidian_templ…_7e2c0f40_1080p_gwr_video_mvp.mp4\" -map 0:v:0 -c:v libx264 -crf 28 -preset fast -maxrate 3M -bufsize 6M -an -vf \"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080\" -movflags faststart hero.mp4)",
+      "Bash(npm install *)",
+      "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Wedding Namaste Couple.png\")",
+      "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Bride in Namaste Pose.png\")",
+      "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Groom in Namaste Pose.png\")",
+      "Bash(ffmpeg -y -i \"South Indian Wedding Namaste Couple.png\" -c:v libwebp -lossless 1 -q:v 85 -metadata title=\"Wedding Couple Welcome\" wedding-couple-welcome.webp)"
+    ]
+  }
+}
