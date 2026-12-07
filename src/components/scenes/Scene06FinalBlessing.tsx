@@ -13,6 +13,14 @@ import {
 
 type GsapApi = any;
 
+const CALENDAR_URL =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  '&text=' + encodeURIComponent(`Wedding: ${WEDDING_INFO.coupleDisplay}`) +
+  '&dates=20261213T033000Z/20261213T050000Z' +
+  '&location=' + encodeURIComponent(`${WEDDING_INFO.venueNameLine1} ${WEDDING_INFO.venueNameLine2}, ${WEDDING_INFO.venueLocation}`);
+const SHARE_URL =
+  'https://wa.me/?text=' + encodeURIComponent(`You are invited to the wedding of ${WEDDING_INFO.coupleDisplay} https://wedding-invitation-fawn-eta-99.vercel.app`);
+
 /**
  * Final ending scene — premium bride & groom welcome.
  *
@@ -116,28 +124,26 @@ export const Scene06FinalBlessing: React.FC = () => {
           }}
         />
         <motion.div
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 64, scale: 0.88 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.2, ease: CINEMATIC_EASE }}
-          style={{ position: 'relative', zIndex: 1 }}
+          initial="apart"
+          whileInView="together"
+          viewport={{ once: true, amount: 0.5 }}
+          style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center' }}
         >
-          <img
-            src="/images/wedding-couple-welcome.webp"
-            alt="Aasika Kiruthika and Saravana in traditional Añjali Mudrā wedding pose"
-            width={1024}
-            height={1536}
-            loading="eager"
-            decoding="async"
-            style={{
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-              objectFit: 'contain',
-              objectPosition: 'center',
-              filter: 'drop-shadow(0 24px 48px rgba(28, 21, 13, 0.22))',
-            }}
-          />
+          {(['bride', 'groom'] as const).map((who, i) => (
+            <motion.img
+              key={who}
+              src={`/images/${who}.webp`}
+              alt={who === 'bride' ? 'The bride, Aasika Kiruthika' : 'The groom, Saravana'}
+              width={720}
+              height={1080}
+              variants={{
+                apart: shouldReduceMotion ? {} : { opacity: 0, x: i ? '60%' : '-60%' },
+                together: { opacity: 1, x: i ? '-18%' : '18%' },
+              }}
+              transition={{ duration: 1.8, ease: CINEMATIC_EASE }}
+              style={{ width: '70%', height: 'auto', flexShrink: 0 }}
+            />
+          ))}
         </motion.div>
       </div>
 
@@ -217,6 +223,11 @@ export const Scene06FinalBlessing: React.FC = () => {
         >
           {WEDDING_INFO.balaWelcome}
         </p>
+
+        <div className="guest-actions">
+          <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">Add to calendar</a>
+          <a href={SHARE_URL} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+        </div>
       </div>
     </footer>
   );
