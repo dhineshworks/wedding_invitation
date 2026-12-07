@@ -15,7 +15,8 @@
       "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Wedding Namaste Couple.png\")",
       "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Bride in Namaste Pose.png\")",
       "Bash(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt -of default=noprint_wrappers=1 \"public/images/South Indian Groom in Namaste Pose.png\")",
-      "Bash(ffmpeg -y -i \"South Indian Wedding Namaste Couple.png\" -c:v libwebp -lossless 1 -q:v 85 -metadata title=\"Wedding Couple Welcome\" wedding-couple-welcome.webp)"
+      "Bash(ffmpeg -y -i \"South Indian Wedding Namaste Couple.png\" -c:v libwebp -lossless 1 -q:v 85 -metadata title=\"Wedding Couple Welcome\" wedding-couple-welcome.webp)",
+      "Bash(echo \"exit: $?\")"
     ]
   }
 }

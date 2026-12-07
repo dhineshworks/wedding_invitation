@@ -22,6 +22,10 @@ export const WEDDING_INFO = {
   mapsCta: 'OPEN EXACT LOCATION',
   closingHeading: 'YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE',
   closingFooter: 'WE LOOK FORWARD TO CELEBRATING WITH YOU',
+  welcomeHeading: 'WE WARMLY WELCOME YOU',
+  welcomeBody:
+    'With love and happiness, we invite you to celebrate our special day.',
+  welcomeClose: 'YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE',
   // 13 December 2026, 9:00 AM IST (Asia/Kolkata = UTC+05:30)
   ceremonyStartIso: '2026-12-13T09:00:00+05:30',
 } as const;

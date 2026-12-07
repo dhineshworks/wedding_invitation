@@ -39,12 +39,12 @@ export const Scene03CoupleReveal: React.FC = () => {
             <p
               style={{
                 margin: 0,
-                fontFamily: 'var(--font-aboreto)',
-                fontSize: 'clamp(0.88rem, 2.2vw, 1.25rem)',
-                fontWeight: 400,
-                letterSpacing: 'clamp(0.18em, 0.5vw, 0.3em)',
+                fontFamily: 'var(--font-secondary)',
+                fontSize: 'clamp(0.88rem, 2.2vw, 1.1rem)',
+                fontWeight: 600,
+                letterSpacing: 'clamp(0.2em, 0.5vw, 0.3em)',
                 textTransform: 'uppercase',
-                color: '#1C150D',
+                color: '#2a1f14',
               }}
             >
               {WEDDING_INFO.blessingHeading}
@@ -60,11 +60,11 @@ export const Scene03CoupleReveal: React.FC = () => {
               style={{
                 margin: '0 auto clamp(2.5rem, 6vw, 4.25rem)',
                 maxWidth: '620px',
-                fontFamily: 'var(--font-serif)',
+                fontFamily: 'var(--font-primary)',
                 fontSize: 'clamp(1.3rem, 3vw, 2rem)',
-                fontWeight: 500,
+                fontWeight: 600,
                 lineHeight: 1.45,
-                color: '#2A1F14',
+                color: '#2a1f14',
               }}
             >
               {WEDDING_INFO.blessingBody}
@@ -76,11 +76,12 @@ export const Scene03CoupleReveal: React.FC = () => {
             <p
               style={{
                 margin: '0 0 0.5rem',
-                fontFamily: 'var(--font-aboreto)',
+                fontFamily: 'var(--font-secondary)',
                 fontSize: '0.82rem',
+                fontWeight: 600,
                 letterSpacing: '0.32em',
                 textTransform: 'uppercase',
-                color: '#3B2814',
+                color: '#702d32',
               }}
             >
               BRIDE
@@ -94,13 +95,12 @@ export const Scene03CoupleReveal: React.FC = () => {
             stagger={0.03}
             style={{
               margin: 0,
-              fontFamily: 'var(--font-display)',
+              fontFamily: 'var(--font-primary)',
               fontSize: 'clamp(2.45rem, 7.2vw, 5.2rem)',
               fontWeight: 600,
               lineHeight: 1.12,
               letterSpacing: '0.01em',
-              color: '#1C150D',
-              textShadow: '0 1px 0 rgba(255, 240, 200, 0.45)',
+              color: '#1c150d',
             }}
           />
 
@@ -119,7 +119,7 @@ export const Scene03CoupleReveal: React.FC = () => {
               style={{
                 height: '1px',
                 width: 'clamp(36px, 10vw, 100px)',
-                background: 'linear-gradient(90deg, transparent, #2A1F14)',
+                background: 'linear-gradient(90deg, transparent, #2a1f14)',
               }}
             />
             <motion.span
@@ -128,12 +128,12 @@ export const Scene03CoupleReveal: React.FC = () => {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.75, delay: 0.2, ease: CINEMATIC_EASE }}
               style={{
-                fontFamily: 'var(--font-serif)',
+                fontFamily: 'var(--font-primary)',
                 fontSize: 'clamp(1.25rem, 2.6vw, 1.75rem)',
                 fontStyle: 'italic',
                 fontWeight: 600,
                 letterSpacing: '0.2em',
-                color: '#2A1F14',
+                color: '#2a1f14',
               }}
             >
               AND
@@ -143,7 +143,7 @@ export const Scene03CoupleReveal: React.FC = () => {
               style={{
                 height: '1px',
                 width: 'clamp(36px, 10vw, 100px)',
-                background: 'linear-gradient(90deg, #2A1F14, transparent)',
+                background: 'linear-gradient(90deg, #2a1f14, transparent)',
               }}
             />
           </div>
@@ -153,11 +153,12 @@ export const Scene03CoupleReveal: React.FC = () => {
             <p
               style={{
                 margin: '0 0 0.5rem',
-                fontFamily: 'var(--font-aboreto)',
+                fontFamily: 'var(--font-secondary)',
                 fontSize: '0.82rem',
+                fontWeight: 600,
                 letterSpacing: '0.32em',
                 textTransform: 'uppercase',
-                color: '#3B2814',
+                color: '#702d32',
               }}
             >
               GROOM
@@ -171,19 +172,18 @@ export const Scene03CoupleReveal: React.FC = () => {
             stagger={0.038}
             style={{
               margin: 0,
-              fontFamily: 'var(--font-display)',
+              fontFamily: 'var(--font-primary)',
               fontSize: 'clamp(2.45rem, 7.2vw, 5.2rem)',
               fontWeight: 600,
               lineHeight: 1.12,
               letterSpacing: '0.02em',
-              color: '#1C150D',
-              textShadow: '0 1px 0 rgba(255, 240, 200, 0.45)',
+              color: '#1c150d',
             }}
           />
         </div>
       </section>
 
-      {/* Boundary Glider #1 (Replaces Ship #1): Thanjavur Temple Chariot bridging Ochre -> Cool Slate Stone */}
+      {/* Boundary Glider #1: Thanjavur Temple Chariot bridging Ochre -> Cool Slate Stone */}
       <BoundaryGlider
         src="/images/thanjavur-chariot.webp"
         alt="Carved wooden and antique-gold Thanjavur Temple Chariot adorned with jasmine and marigold garlands"

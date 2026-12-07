@@ -1,31 +1,103 @@
 :root {
-  /* Core Palette */
-  --color-sky-deep: #15589c;
-  --color-royal-blue: #13294b;
-  --color-ivory: #faf6ee;
-  --color-gold: #c9a227;
-  --color-gold-light: #e7c96a;
-  --color-gold-dark: #8e6c12;
-  --color-vermilion: #b93822;
-  --color-jasmine: #fffdf8;
-  --color-leaf: #3f6236;
-  --color-ink: #1c150d;
-  --color-ink-muted: #4b3d2d;
+  /* ----------------------------------------------------------------
+     Palette — Premium Thanjavur traditional wedding
+     ---------------------------------------------------------------- */
+  --color-ivory: #f5ebdd;
+  --color-royal-blue: #183a59;
+  --color-antique-gold: #b08a4a;
+  --color-deep-maroon: #702d32;
+  --color-warm-white: #fffcf6;
+  --color-dark-text: #302a23;
 
-  /* 5 Tonal Chapters (Editorial Textured Palette) */
-  --chapter-meadow-bg: #8ea98e;
-  --chapter-ochre-bg: #c88f36;
-  --chapter-stone-bg: #7a7e84;
-  --chapter-teak-bg: #4b2d14;
-  --chapter-night-bg: #07142b;
+  /* Supporting neutrals */
+  --color-gold-light: #d9b66a;
+  --color-gold-muted: #8e6c12;
+  --color-surface: rgba(245, 235, 221, 0.85);
+  --color-overlay-dark: rgba(24, 58, 89, 0.72);
+  --color-border: rgba(176, 138, 74, 0.35);
 
-  /* Typography */
-  --font-aboreto: 'Aboreto', Georgia, serif;
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* ----------------------------------------------------------------
+     Typography
+     Display: Cinzel (regal chiseled serif for names & monumental headings)
+     Architectural: Aboreto (tracked uppercase eyebrows & section titles)
+     Editorial Serif: Cormorant Garamond (poetic prose & italic flourishes)
+     Supporting Sans: Manrope (times, labels, countdowns, buttons)
+     ---------------------------------------------------------------- */
+  --font-aboreto: 'Aboreto', 'Cinzel', Georgia, serif;
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-primary: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-secondary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-hero: clamp(2.25rem, 9vw, 5.25rem);
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.26em;
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ----------------------------------------------------------------
+     Spacing scale
+     ---------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --section-padding: clamp(3rem, 8vw, 6rem);
+  --section-padding-mobile: clamp(2rem, 6vw, 4rem);
+  --max-content-width: 760px;
+  --container-max: 100vw;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.5s;
+  --duration-normal: 0.8s;
+  --duration-slow: 1.2s;
+
+  /* Border radius */
+  --radius-full: 9999px;
 }
 
+/* ----------------------------------------------------------------
+   Base reset
+   ---------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -36,19 +108,19 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--chapter-night-bg);
-  color: var(--color-ink);
+  background-color: var(--color-ivory);
+  color: var(--color-dark-text);
   overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-secondary);
   background-color: var(--color-ivory);
-  color: var(--color-ink);
+  color: var(--color-dark-text);
   overflow-x: clip;
-  line-height: 1.6;
+  line-height: var(--leading-normal);
 }
 
 main,
@@ -60,185 +132,239 @@ footer {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
-/* Chapter 2: Painterly Sage Botanical Meadow */
-.chapter-meadow {
-  background-color: #95ad92;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(250, 246, 238, 0.45), transparent 55%),
-    radial-gradient(circle at 80% 35%, rgba(212, 195, 154, 0.4), transparent 52%),
-    linear-gradient(180deg, #b8c4ae 0%, #8ea98e 48%, #7b987d 100%);
+/* ----------------------------------------------------------------
+   Typography utilities
+   ---------------------------------------------------------------- */
+.font-primary {
+  font-family: var(--font-primary);
 }
 
-/* Chapter 3: Real Mottled Warm Ochre / Antique Gold Parchment Texture */
-.chapter-ochre {
-  background-color: #c88f36;
-  background-image: url('/images/tex-ochre.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.font-secondary {
+  font-family: var(--font-secondary);
 }
 
-/* Chapter 4: Real Weathered Cool Slate Stone Texture */
-.chapter-stone {
-  background-color: #7c8086;
-  background-image: url('/images/tex-stone.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.text-dark {
+  color: var(--color-dark-text);
 }
 
-/* Chapter 5: Real Dark Thanjavur Teakwood / Burl-Wood Texture */
-.chapter-teakwood {
-  background-color: #4b2d14;
-  background-image: url('/images/tex-teak.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+.text-ivory {
+  color: var(--color-ivory);
 }
 
-/* Chapter 6: Midnight Starry Night Sky */
-.chapter-starry-night {
-  background-color: #071126;
-  background-image:
-    radial-gradient(ellipse at 50% 18%, rgba(22, 48, 96, 0.5), transparent 62%),
-    linear-gradient(180deg, #08142c 0%, #071126 65%, #050c1b 100%);
+.text-gold {
+  color: var(--color-antique-gold);
 }
 
-/* Antique gold foil text with subtle animated light sweep */
-.gold-foil-text {
-  background: linear-gradient(
-    120deg,
-    #78570c 0%,
-    #b68a1b 24%,
-    #f6df8f 46%,
-    #b68a1b 68%,
-    #705008 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShimmerSweep 8s ease-in-out infinite;
+.text-royal-blue {
+  color: var(--color-royal-blue);
 }
 
-.gold-foil-light {
-  background: linear-gradient(
-    120deg,
-    #d4af37 0%,
-    #fff0b3 32%,
-    #e7c96a 55%,
-    #fff4c8 78%,
-    #c9a227 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShimmerSweep 8s ease-in-out infinite;
+.text-deep-maroon {
+  color: var(--color-deep-maroon);
 }
 
-/* Concentric Double-Circle Target CTA (meenaya-2 signature) */
-.concentric-cta {
-  display: inline-flex;
+.tracking-wide {
+  letter-spacing: var(--tracking-wide);
+}
+
+.tracking-wider {
+  letter-spacing: var(--tracking-wider);
+}
+
+.tracking-widest {
+  letter-spacing: var(--tracking-widest);
+}
+
+.tracking-tight {
+  letter-spacing: var(--tracking-tight);
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.leading-tight {
+  line-height: var(--leading-tight);
+}
+.leading-snug {
+  line-height: var(--leading-snug);
+}
+.leading-normal {
+  line-height: var(--leading-normal);
+}
+.leading-relaxed {
+  line-height: var(--leading-relaxed);
+}
+
+/* ----------------------------------------------------------------
+   Layout helpers
+   ---------------------------------------------------------------- */
+.section {
+  padding: var(--section-padding) 1.25rem;
+}
+
+.container {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.centered {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  text-decoration: none;
-  cursor: pointer;
-  color: #fffdf8;
+  text-align: center;
 }
 
-.concentric-cta-rings {
-  position: relative;
-  width: 78px;
-  height: 78px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 253, 248, 0.88);
+/* ----------------------------------------------------------------
+   Gold ornamental line (reusable divider)
+   ---------------------------------------------------------------- */
+.ornamental-line {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease,
-    box-shadow 0.45s ease;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  height: 1px;
+  position: relative;
 }
 
-.concentric-cta-rings::before {
+.ornamental-line::before,
+.ornamental-line::after {
   content: '';
   position: absolute;
-  inset: 9px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(231, 201, 106, 0.9);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: var(--color-antique-gold);
+  opacity: 0.6;
 }
 
-.concentric-cta:hover .concentric-cta-rings {
-  transform: scale(1.08);
-  border-color: #e7c96a;
-  box-shadow: 0 0 28px rgba(231, 201, 106, 0.38);
+.ornamental-line::before {
+  left: 0;
 }
 
-.concentric-cta:hover .concentric-cta-rings::before {
-  transform: scale(0.88);
+.ornamental-line::after {
+  right: 0;
 }
 
-.concentric-cta:focus-visible {
-  outline: 2px solid #e7c96a;
-  outline-offset: 8px;
+.ornamental-line .lotus {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-antique-gold);
+  background: var(--color-ivory);
+  color: var(--color-antique-gold);
+  font-size: 12px;
+}
+
+/* ----------------------------------------------------------------
+   Gold foil text (premium accent, used sparingly)
+   ---------------------------------------------------------------- */
+.gold-foil {
+  background: linear-gradient(
+    120deg,
+    var(--color-gold-muted) 0%,
+    var(--color-antique-gold) 40%,
+    var(--color-gold-light) 60%,
+    var(--color-gold-muted) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmerSweep 9s ease-in-out infinite;
+}
+
+/* ----------------------------------------------------------------
+   Antique gold button (premium CTA)
+   ---------------------------------------------------------------- */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-antique-gold);
+  background: var(--color-antique-gold);
+  color: var(--color-warm-white);
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease-gentle),
+    box-shadow 0.3s var(--ease-gentle),
+    background-color 0.3s var(--ease-gentle);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(176, 138, 74, 0.35);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-gold:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 6px;
   border-radius: 12px;
 }
 
-.concentric-cta-pill {
+.btn-outline-gold {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.72rem 1.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(231, 201, 106, 0.7);
-  background: linear-gradient(135deg, rgba(231, 201, 106, 0.2), rgba(201, 162, 39, 0.12));
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #f7e4a3;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.concentric-cta:hover .concentric-cta-pill {
-  background: linear-gradient(135deg, #e7c96a, #c9a227);
-  color: #1c150d;
-}
-
-/* Countdown grid */
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.45rem, 2vw, 1.2rem);
-  max-width: 490px;
-  margin: 0 auto;
-}
-
-/* Meadow twin artifacts (Kalasam & Uruli) */
-.meadow-artifacts-row {
-  display: flex;
-  align-items: flex-end;
   justify-content: center;
-  gap: clamp(1.5rem, 6vw, 5rem);
-  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-antique-gold);
+  background: transparent;
+  color: var(--color-antique-gold);
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease-gentle),
+    background-color 0.3s var(--ease-gentle),
+    color 0.3s var(--ease-gentle);
 }
 
-@media (max-width: 640px) {
-  .concentric-cta-pill {
-    padding: 0.75rem 1.4rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-  }
+.btn-outline-gold:hover {
+  transform: translateY(-2px);
+  background: var(--color-antique-gold);
+  color: var(--color-warm-white);
 }
 
-/* Keyframes */
+.btn-outline-gold:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* ----------------------------------------------------------------
+   Keyframes
+   ---------------------------------------------------------------- */
 @keyframes goldShimmerSweep {
   0%,
   100% {
@@ -276,7 +402,7 @@ img {
 @keyframes gentleSway {
   0%,
   100% {
-    transform: rotate(-0.6deg) translateY(0px);
+    transform: rotate(-0.6deg) translateY(0);
   }
   50% {
     transform: rotate(0.6deg) translateY(2px);
@@ -314,6 +440,16 @@ img {
   }
 }
 
+@keyframes floatUpDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
 .animate-cloud-slow {
   animation: cloudDriftSlow 34s ease-in-out infinite;
 }
@@ -335,18 +471,264 @@ img {
   animation: lampGlowPulse 3.6s ease-in-out infinite;
 }
 
+.animate-float {
+  animation: floatUpDown 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .gold-foil-text,
-  .gold-foil-light,
   .animate-cloud-slow,
   .animate-cloud-reverse,
   .animate-sway,
   .animate-mandala-slow,
-  .animate-lamp-glow {
+  .animate-lamp-glow,
+  .animate-float,
+  .gold-foil {
     animation: none !important;
   }
+
+  .gold-foil {
+    color: var(--color-antique-gold);
+    -webkit-text-fill-color: var(--color-antique-gold);
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+}
+
+/* Scroll-driven hero */
+.hero { height: 700vh; height: 700svh; background: #183a59; color: #fffcf6; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; text-align: center; }
+.hero-media, .hero-tint, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-tint { background: linear-gradient(180deg, rgba(24,58,89,.65), rgba(24,58,89,.1) 35%, rgba(24,58,89,.1) 65%, rgba(24,58,89,.8)); }
+.hero-shade { background: #102b45; opacity: 0; }
+
+/* Invitation card — centered, mobile-robust column clear of left/right figures */
+.hero-content {
+  position: absolute;
+  top: clamp(2rem, 5.5svh, 3.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(48vw, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+  z-index: 4;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: clamp(0.75rem, 1.5vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #e6c67c;
+  opacity: 0;
+  text-shadow: 0 1px 14px rgba(10, 28, 45, 0.85);
+}
+
+.hero-names {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.3vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: #fffcf6;
+  opacity: 0;
+  text-shadow: 0 2px 26px rgba(10, 28, 45, 0.92);
+}
+
+.hero-amp {
+  font-family: var(--font-serif);
+  color: #e6c67c;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.12em;
+  margin: 0 0.32em;
+}
+
+.hero-divider {
+  margin: 0.75rem 0;
+  opacity: 0;
+}
+
+.hero-date {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #d9b66a;
+  opacity: 0;
+  text-shadow: 0 1px 16px rgba(10, 28, 45, 0.85);
+}
+
+.hero-welcome {
+  margin: 0;
+  max-width: 32rem;
+  padding: 0 1rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.7;
+  color: #fffcf6;
+  opacity: 0;
+  text-shadow: 0 1px 16px rgba(10, 28, 45, 0.85);
+}
+
+.hero-person { position: absolute; bottom: 0; height: min(82svh, 52vw); width: auto; max-width: none; opacity: 0; z-index: 3; pointer-events: none; }
+.hero-bride { left: clamp(1.5rem, 5vw, 6.5rem); }
+.hero-groom { right: clamp(1.5rem, 5vw, 6.5rem); }
+.hero-hint { position: absolute; bottom: 1.6rem; left: 0; right: 0; font-size: .7rem; letter-spacing: .28em; color: #d9b66a; text-transform: uppercase; z-index: 5; }
+
+.hero-static { height: auto; }
+.hero-static .hero-eyebrow,
+.hero-static .hero-names,
+.hero-static .hero-divider,
+.hero-static .hero-date,
+.hero-static .hero-welcome,
+.hero-static .hero-person,
+.hero-static .hero-hint { opacity: 1; }
+.hero-static .hero-hint { display: none; }
+
+@media (max-width: 768px) {
+  .hero-content { top: 4.5svh; width: min(92vw, 500px); gap: 0.1rem; }
+  .hero-eyebrow { font-size: clamp(0.64rem, 2.6vw, 0.78rem); letter-spacing: 0.26em; }
+  .hero-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(1.45rem, 6.8vw, 2.15rem);
+    line-height: 1.12;
+    margin-top: 0.2rem;
+  }
+  .hero-amp { margin: 0.05em 0; font-size: 0.9em; }
+  .hero-divider { margin: 0.3rem 0; }
+  .hero-date { font-size: clamp(0.78rem, 3.2vw, 1.05rem); letter-spacing: 0.16em; margin-bottom: 0.25rem; }
+  .hero-welcome { font-size: clamp(0.8rem, 3.2vw, 0.96rem); padding: 0 0.75rem; line-height: 1.42; }
+  .hero-person { height: min(56svh, 74vw); }
+  .hero-bride { left: -2%; }
+  .hero-groom { right: -2%; }
+}
+
+/* ----------------------------------------------------------------
+   Chapter background tonal classes (used by section wrappers)
+   ---------------------------------------------------------------- */
+.chapter-ochre { background: #c88f36; color: #2a1f14; }
+.chapter-stone { background: #333f48; color: #fffcf6; }
+.chapter-teakwood { background: #382a18; color: #fffcf6; }
+.chapter-starry-night { background: #0f172a; color: #fffcf6; }
+
+/* ----------------------------------------------------------------
+   Meadow artifacts row (Scene02 sacred items centered clearing)
+   ---------------------------------------------------------------- */
+.meadow-artifacts-row {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ----------------------------------------------------------------
+   Countdown grid (Scene04 live countdown tiles)
+   ---------------------------------------------------------------- */
+.countdown-grid {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ----------------------------------------------------------------
+   Concentric CTA (Scene05 venue location link)
+   ---------------------------------------------------------------- */
+.concentric-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.25rem;
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-antique-gold);
+  background: rgba(255, 253, 248, 0.08);
+  color: var(--color-warm-white);
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease-gentle),
+    background-color 0.3s var(--ease-gentle),
+    box-shadow 0.3s var(--ease-gentle);
+}
+
+.concentric-cta:hover {
+  transform: translateY(-2px);
+  background: var(--color-antique-gold);
+  box-shadow: 0 12px 32px rgba(176, 138, 74, 0.4);
+}
+
+.concentric-cta:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.concentric-cta-rings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.concentric-cta-rings::before,
+.concentric-cta-rings::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 182, 106, 0.55);
+  animation: concentricPulse 2.4s ease-in-out infinite;
+}
+
+.concentric-cta-rings::before {
+  width: 100%;
+  height: 100%;
+  animation-delay: 0s;
+}
+
+.concentric-cta-rings::after {
+  width: 140%;
+  height: 140%;
+  opacity: 0.5;
+  animation-delay: 0.8s;
+}
+
+.concentric-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes concentricPulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.35; }
+  100% { transform: scale(0.85); opacity: 0.6; }
 }

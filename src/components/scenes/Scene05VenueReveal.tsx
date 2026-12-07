@@ -19,7 +19,7 @@ export const Scene05VenueReveal: React.FC = () => {
         className="chapter-teakwood"
         style={{
           position: 'relative',
-          color: 'var(--color-jasmine)',
+          color: 'var(--color-warm-white)',
           padding: 'clamp(4.5rem, 10vw, 8rem) 1.25rem clamp(3.5rem, 8vw, 6.5rem)',
           display: 'flex',
           flexDirection: 'column',
@@ -62,7 +62,7 @@ export const Scene05VenueReveal: React.FC = () => {
               position: 'absolute',
               inset: 0,
               background:
-                'radial-gradient(circle at 50% 42%, rgba(75, 45, 20, 0.68) 0%, rgba(44, 24, 9, 0.92) 78%)',
+                'radial-gradient(circle at 50% 42%, rgba(112, 45, 50, 0.68) 0%, rgba(44, 24, 9, 0.92) 78%)',
             }}
           />
         </div>
@@ -76,12 +76,12 @@ export const Scene05VenueReveal: React.FC = () => {
             <p
               style={{
                 margin: 0,
-                fontFamily: 'var(--font-aboreto)',
-                fontSize: 'clamp(0.88rem, 2.2vw, 1.2rem)',
-                fontWeight: 400,
+                fontFamily: 'var(--font-secondary)',
+                fontSize: 'clamp(0.88rem, 2.2vw, 1.1rem)',
+                fontWeight: 600,
                 letterSpacing: '0.28em',
                 textTransform: 'uppercase',
-                color: '#F5E3A8',
+                color: '#d9b66a',
               }}
             >
               {WEDDING_INFO.venueHeading}
@@ -109,7 +109,7 @@ export const Scene05VenueReveal: React.FC = () => {
                   position: 'absolute',
                   inset: 0,
                   borderRadius: '9999px',
-                  border: '1px solid rgba(231, 201, 106, 0.55)',
+                  border: '1px solid rgba(176, 138, 74, 0.55)',
                 }}
               />
             )}
@@ -121,11 +121,11 @@ export const Scene05VenueReveal: React.FC = () => {
                 height: '54px',
                 borderRadius: '9999px',
                 background: 'rgba(56, 32, 12, 0.72)',
-                border: '1px solid rgba(231, 201, 106, 0.65)',
+                border: '1px solid rgba(176, 138, 74, 0.65)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#E7C96A',
+                color: '#d9b66a',
               }}
             >
               <MapPin size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -137,17 +137,17 @@ export const Scene05VenueReveal: React.FC = () => {
             <h2
               style={{
                 margin: 0,
-                fontFamily: 'var(--font-display)',
+                fontFamily: 'var(--font-primary)',
                 fontSize: 'clamp(1.65rem, 4.6vw, 3.1rem)',
                 fontWeight: 600,
                 lineHeight: 1.24,
-                color: '#FFFDF8',
+                color: '#fffcf6',
                 textShadow: '0 2px 16px rgba(24, 12, 4, 0.55)',
               }}
             >
               {WEDDING_INFO.venueNameLine1}
               <br />
-              <span style={{ color: '#E7C96A' }}>{WEDDING_INFO.venueNameLine2}</span>
+              <span style={{ color: '#d9b66a' }}>{WEDDING_INFO.venueNameLine2}</span>
             </h2>
           </MaskedLineReveal>
 
@@ -155,7 +155,7 @@ export const Scene05VenueReveal: React.FC = () => {
             <p
               style={{
                 margin: '0.9rem 0 0',
-                fontFamily: 'var(--font-serif)',
+                fontFamily: 'var(--font-secondary)',
                 fontSize: 'clamp(1.25rem, 3vw, 1.75rem)',
                 fontWeight: 500,
                 letterSpacing: '0.06em',
@@ -173,9 +173,9 @@ export const Scene05VenueReveal: React.FC = () => {
           <p
             style={{
               margin: '0 0 2.25rem',
-              fontFamily: 'var(--font-sans)',
+              fontFamily: 'var(--font-secondary)',
               fontSize: 'clamp(0.84rem, 2vw, 0.94rem)',
-              fontWeight: 400,
+              fontWeight: 500,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
               color: 'rgba(245, 227, 168, 0.95)',
@@ -192,7 +192,7 @@ export const Scene05VenueReveal: React.FC = () => {
             className="concentric-cta"
           >
             <span className="concentric-cta-rings" aria-hidden="true">
-              <MapPin size={20} strokeWidth={1.6} color="#E7C96A" />
+              <MapPin size={20} strokeWidth={1.6} color="#d9b66a" />
             </span>
             <span className="concentric-cta-pill">
               <span>{WEDDING_INFO.mapsCta}</span>
@@ -202,7 +202,7 @@ export const Scene05VenueReveal: React.FC = () => {
         </div>
       </section>
 
-      {/* Boundary Glider #3 (Replaces Ship #3): Golden Thanjavur Chariot bridging Deep Teakwood -> Midnight Starry Night */}
+      {/* Boundary Glider #3: Golden Thanjavur Chariot bridging Deep Teakwood -> Midnight Starry Night */}
       <BoundaryGlider
         src="/images/thanjavur-chariot.webp"
         alt=""

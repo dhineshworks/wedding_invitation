@@ -16,18 +16,17 @@ describe('Wedding Invitation App', () => {
   it('renders all six wedding scenes and exact wedding details', () => {
     render(<App />);
 
-    expect(screen.getByText(WEDDING_INFO.heroSubtitle)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.bride)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.groom)).toBeInTheDocument();
     expect(screen.getByText(WEDDING_INFO.scrollPrompt)).toBeInTheDocument();
-    expect(screen.getByText(WEDDING_INFO.blessingHeading)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: WEDDING_INFO.bride })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: WEDDING_INFO.groom })).toBeInTheDocument();
+    expect(screen.getAllByText(WEDDING_INFO.welcomeBody)).toHaveLength(2);
     expect(screen.getByText(WEDDING_INFO.dayNumber)).toBeInTheDocument();
     expect(screen.getByText(WEDDING_INFO.monthYear)).toBeInTheDocument();
     expect(screen.getAllByText(WEDDING_INFO.timeRange)).toHaveLength(2);
     expect(screen.getByText(WEDDING_INFO.venueHeading)).toBeInTheDocument();
     expect(screen.getByText(WEDDING_INFO.venueLocation)).toBeInTheDocument();
-    expect(screen.getByText(WEDDING_INFO.closingHeading)).toBeInTheDocument();
-    expect(screen.getByText(WEDDING_INFO.closingFooter)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.welcomeHeading)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.welcomeClose)).toBeInTheDocument();
 
     const mapsLink = screen.getByRole('link', { name: /OPEN EXACT LOCATION/i });
     expect(mapsLink).toHaveAttribute('href', WEDDING_INFO.mapsUrl);

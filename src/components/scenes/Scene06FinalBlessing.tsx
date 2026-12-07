@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { WEDDING_INFO } from '../../data/wedding';
 import {
@@ -11,117 +11,18 @@ import {
   ThanjavurCrest,
 } from '../motion/CinematicPrimitives';
 
-// GSAP imported dynamically; cast to any to keep the file dependency-free at
-// build time (GSAP ships its own types but we avoid the npm dependency here).
 type GsapApi = any;
 
-interface CoupleContainerProps {
-  shouldReduceMotion: boolean;
-  gsapReady: boolean;
-}
-
-const CoupleContainer: React.FC<CoupleContainerProps> = ({
-  shouldReduceMotion,
-  gsapReady,
-}) => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (shouldReduceMotion || !gsapReady) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const mod = await import('gsap');
-        const gsap = mod.default ?? mod;
-        if (!gsap || cancelled) return;
-        const api = gsap as GsapApi;
-        const couple = ref.current;
-        const glow = glowRef.current;
-        if (!couple || !glow || cancelled) return;
-
-        const tl = api.timeline({ defaults: { ease: 'power2.out' } });
-        void tl.from(couple, { duration: 1.2, y: 64, opacity: 0, scale: 0.88 });
-        void tl.from(glow, { duration: 1.2, opacity: 0, scale: 0.6 }, '<0.35');
-
-        void api.to(couple, {
-          duration: 5,
-          y: -14,
-          yoyo: true,
-          repeat: -1,
-          ease: 'sine.inOut',
-        });
-        void api.to(glow, {
-          duration: 5,
-          opacity: 0.55,
-          scale: 1.1,
-          yoyo: true,
-          repeat: -1,
-          ease: 'sine.inOut',
-        });
-      } catch {
-        /* gsap unavailable — framer-motion fallback handles animation */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [shouldReduceMotion, gsapReady]);
-
-  const glowStyle = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    width: 'clamp(340px, 85vw, 640px)',
-    height: 'clamp(340px, 85vw, 640px)',
-    transform: 'translate(-50%, -50%)',
-    background:
-      'radial-gradient(circle at 50% 48%, rgba(231, 201, 106, 0.42) 0%, rgba(201, 162, 39, 0.18) 38%, rgba(142, 108, 18, 0.06) 62%, transparent 100%)',
-    filter: 'blur(40px)',
-    pointerEvents: 'none',
-    zIndex: 0,
-  } as const;
-
-  return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      style={{
-        position: 'relative',
-        zIndex: 3,
-        width: 'clamp(260px, 60vw, 520px)',
-        lineHeight: 0,
-      }}
-    >
-      <div ref={glowRef} aria-hidden="true" style={glowStyle} />
-      <motion.div
-        initial={shouldReduceMotion ? undefined : { opacity: 0, y: 40, scale: 0.9 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.1, ease: CINEMATIC_EASE }}
-        style={{ position: 'relative', zIndex: 1 }}
-      >
-        <img
-          src="/images/wedding-couple-welcome.webp"
-          alt="Aasika Kiruthika and Saravana in traditional Añjali Mudrā wedding pose"
-          width={1024}
-          height={1536}
-          loading="eager"
-          decoding="async"
-          style={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
-            objectFit: 'contain',
-            objectPosition: 'center',
-            filter: 'drop-shadow(0 24px 48px rgba(28, 21, 13, 0.22))',
-          }}
-        />
-      </motion.div>
-    </div>
-  );
-};
-
+/**
+ * Final ending scene — premium bride & groom welcome.
+ *
+ * Warm ivory background with antique-gold Thanjavur detailing.
+ * The couple image (bride left, groom right, joined hands in Añjali Mudrā)
+ * enters with a GSAP-driven cinematic reveal (upward + scale-in + golden glow
+ * + gentle float), followed by the welcome message.
+ *
+ * Falls back to framer-motion while GSAP is unavailable or reduced motion is on.
+ */
 export const Scene06FinalBlessing: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [gsapReady, setGsapReady] = useState(false);
@@ -165,8 +66,8 @@ export const Scene06FinalBlessing: React.FC = () => {
         alignItems: 'center',
         textAlign: 'center',
         overflow: 'hidden',
-        backgroundColor: '#faf6ee',
-        color: '#1c150d',
+        backgroundColor: '#f5ebdd',
+        color: '#302a23',
       }}
     >
       {/* Subtle antique-gold mandala watermark */}
@@ -187,7 +88,58 @@ export const Scene06FinalBlessing: React.FC = () => {
       </motion.div>
 
       {/* Couple + golden glow container */}
-      <CoupleContainer shouldReduceMotion={!!shouldReduceMotion} gsapReady={gsapReady} />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'relative',
+          zIndex: 3,
+          width: 'clamp(260px, 60vw, 520px)',
+          lineHeight: 0,
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: 'clamp(280px, 90vw, 560px)',
+            height: 'clamp(280px, 90vw, 560px)',
+            transform: 'translate(-50%, -50%)',
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(176, 138, 74, 0.42) 0%, rgba(201, 162, 39, 0.18) 38%, rgba(142, 108, 18, 0.06) 62%, transparent 100%)',
+            filter: 'blur(40px)',
+            pointerEvents: 'none',
+            zIndex: 0,
+            opacity: gsapReady ? 1 : 0,
+            transition: 'opacity 1.2s ease',
+          }}
+        />
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 64, scale: 0.88 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.2, ease: CINEMATIC_EASE }}
+          style={{ position: 'relative', zIndex: 1 }}
+        >
+          <img
+            src="/images/wedding-couple-welcome.webp"
+            alt="Aasika Kiruthika and Saravana in traditional Añjali Mudrā wedding pose"
+            width={1024}
+            height={1536}
+            loading="eager"
+            decoding="async"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              filter: 'drop-shadow(0 24px 48px rgba(28, 21, 13, 0.22))',
+            }}
+          />
+        </motion.div>
+      </div>
 
       {/* Welcome message */}
       <div style={{ position: 'relative', zIndex: 3, maxWidth: '680px', marginTop: 'clamp(2rem, 5vw, 3rem)', marginBottom: 'clamp(2rem, 5vw, 3rem)' }}>
@@ -195,7 +147,7 @@ export const Scene06FinalBlessing: React.FC = () => {
           <p
             style={{
               margin: 0,
-              fontFamily: 'var(--font-aboreto)',
+              fontFamily: 'var(--font-secondary)',
               fontSize: 'clamp(1.35rem, 4vw, 2.1rem)',
               letterSpacing: '0.3em',
               textTransform: 'uppercase',
@@ -203,21 +155,21 @@ export const Scene06FinalBlessing: React.FC = () => {
               color: '#4b3d2d',
             }}
           >
-            WE WARMLY WELCOME YOU
+            {WEDDING_INFO.welcomeHeading}
           </p>
         </MaskedLineReveal>
 
         <p
           style={{
             margin: '1.1rem 0 0',
-            fontFamily: 'var(--font-serif)',
+            fontFamily: 'var(--font-primary)',
             fontSize: 'clamp(1rem, 2.4vw, 1.4rem)',
             fontStyle: 'italic',
             lineHeight: 1.55,
             color: '#3b2814',
           }}
         >
-          With love and happiness, we invite you to celebrate our special day.
+          {WEDDING_INFO.welcomeBody}
         </p>
 
         <OrnamentalDivider tone="gold" />
@@ -229,7 +181,7 @@ export const Scene06FinalBlessing: React.FC = () => {
           stagger={0.03}
           style={{
             margin: 0,
-            fontFamily: 'var(--font-display)',
+            fontFamily: 'var(--font-primary)',
             fontSize: 'clamp(2.2rem, 7vw, 4.2rem)',
             fontWeight: 600,
             lineHeight: 1.18,
@@ -241,14 +193,14 @@ export const Scene06FinalBlessing: React.FC = () => {
         <p
           style={{
             margin: '1.5rem 0 0',
-            fontFamily: 'var(--font-aboreto)',
+            fontFamily: 'var(--font-secondary)',
             fontSize: 'clamp(0.88rem, 2.2vw, 1.1rem)',
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
             color: '#4b3d2d',
           }}
         >
-          YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE
+          {WEDDING_INFO.welcomeClose}
         </p>
       </div>
     </footer>
