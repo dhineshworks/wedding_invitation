@@ -15,6 +15,7 @@ export const Scene05VenueReveal: React.FC = () => {
   return (
     <>
       <section
+        id="scene-venue"
         aria-label="Wedding Venue"
         className="chapter-teakwood"
         style={{

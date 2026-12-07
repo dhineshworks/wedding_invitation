@@ -5,6 +5,7 @@ import {
   DeckledParchmentEdge,
   MaskedLineReveal,
   OrnamentalDivider,
+  ScrubbedQuote,
 } from '../motion/CinematicPrimitives';
 
 export const Scene02ScrollReveal: React.FC = () => {
@@ -156,22 +157,18 @@ export const Scene02ScrollReveal: React.FC = () => {
               <OrnamentalDivider tone="gold" />
             </div>
 
-            <MaskedLineReveal delay={0.18}>
-              <p
-                style={{
-                  margin: '0 auto',
-                  maxWidth: '540px',
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.08rem, 2.3vw, 1.38rem)',
-                  fontStyle: 'italic',
-                  lineHeight: 1.65,
-                  color: '#2c2216',
-                }}
-              >
-                As the temple bells chime and the sacred lamps are lit, two families come together in
-                joy, tradition, and love to celebrate the beginning of forever.
-              </p>
-            </MaskedLineReveal>
+            <ScrubbedQuote
+              text="As the temple bells chime and the sacred lamps are lit, two families come together in joy, tradition, and love to celebrate the beginning of forever."
+              style={{
+                margin: '0 auto',
+                maxWidth: '560px',
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.1rem, 2.3vw, 1.4rem)',
+                fontStyle: 'italic',
+                lineHeight: 1.65,
+                color: '#2c2216',
+              }}
+            />
           </div>
 
           <div className="meadow-artifacts-row" style={{ marginTop: 'clamp(1.25rem, 3vw, 2rem)' }}>

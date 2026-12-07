@@ -17,6 +17,7 @@ export const Scene03CoupleReveal: React.FC = () => {
   return (
     <>
       <section
+        id="scene-couple"
         aria-label="Divine Blessings and Couple Reveal"
         className="chapter-ochre"
         style={{

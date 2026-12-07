@@ -512,7 +512,7 @@ img {
   top: clamp(2rem, 5.5svh, 3.75rem);
   left: 50%;
   transform: translateX(-50%);
-  width: min(48vw, 600px);
+  width: min(84vw, 940px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -644,11 +644,107 @@ img {
    Countdown grid (Scene04 live countdown tiles)
    ---------------------------------------------------------------- */
 .countdown-grid {
-  display: flex;
-  gap: clamp(0.75rem, 3vw, 1.5rem);
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: clamp(0.45rem, 2vw, 1.2rem);
+  max-width: 490px;
+  margin: 0 auto;
+}
+
+/* ----------------------------------------------------------------
+   Floating Glass Pill Navigation Bar
+   ---------------------------------------------------------------- */
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.floating-nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translate(-50%, -18px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-nav--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.floating-nav-pill {
+  display: inline-flex;
   align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(18, 36, 58, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(231, 201, 106, 0.38);
+  box-shadow: 0 12px 32px rgba(8, 18, 32, 0.32);
+}
+
+.floating-nav-brand {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #e7c96a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.floating-nav-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(231, 201, 106, 0.35);
+}
+
+.floating-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2.2vw, 1.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.floating-nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fffcf6;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.floating-nav-link:hover,
+.floating-nav-link:focus-visible {
+  color: #e7c96a;
+}
+
+@media (max-width: 480px) {
+  .floating-nav-pill {
+    gap: 0.6rem;
+    padding: 0.5rem 0.9rem;
+  }
+  .floating-nav-brand {
+    font-size: 0.76rem;
+  }
+  .floating-nav-link {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 /* ----------------------------------------------------------------

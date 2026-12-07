@@ -3,24 +3,52 @@ import { useReducedMotion } from 'framer-motion';
 import { WEDDING_INFO } from '../../data/wedding';
 import { OrnamentalDivider } from '../motion/CinematicPrimitives';
 
+const TOTAL_FRAMES = 119;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ramp = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-// Split the couple display into bride / groom so we can style the "&" separately.
 const [BRIDE = WEDDING_INFO.bride, GROOM = WEDDING_INFO.groom] =
   WEDDING_INFO.coupleDisplay.split('&').map((s) => s.trim());
 
-// Scroll-driven hero — temple video background, couple in namaste pose.
-// Layered invitation-card composition that reveals as you scroll.
+function getFrameUrl(index: number): string {
+  const num = String(index + 1).padStart(3, '0');
+  return `/media/frames/frame_${num}.webp`;
+}
+
+/**
+ * Draws an image onto a canvas using CSS `object-fit: cover` geometry.
+ */
+function drawCoverFrame(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  cw: number,
+  ch: number
+): void {
+  const iw = img.naturalWidth || 1280;
+  const ih = img.naturalHeight || 720;
+  const scale = Math.max(cw / iw, ch / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (cw - dw) * 0.5;
+  const dy = (ch - dh) * 0.5;
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+
+// Scroll-driven hero — 119-frame WebP canvas sequence scrubbed smoothly at 60fps.
 export const Scene01TempleHero: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = !!useReducedMotion();
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || reduced) return;
-    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!section || !canvas || reduced) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
     const q = (s: string) => section.querySelector<HTMLElement>(s);
     const eyebrow = q('[data-eyebrow]');
     const names = q('[data-names]');
@@ -31,6 +59,70 @@ export const Scene01TempleHero: React.FC = () => {
     const groom = q('[data-groom]');
     const shade = q('[data-shade]');
     const hint = q('[data-hint]');
+
+    const frames: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
+    let lastDrawnIdx = -1;
+    let needsRedraw = true;
+    let disposed = false;
+
+    const syncCanvasSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        needsRedraw = true;
+      }
+    };
+    syncCanvasSize();
+    window.addEventListener('resize', syncCanvasSize, { passive: true });
+
+    // Load frame 0 immediately, then coarse keyframes (every 4th), then remaining frames
+    const loadOrder: number[] = [0];
+    for (let i = 4; i < TOTAL_FRAMES; i += 4) loadOrder.push(i);
+    for (let i = 1; i < TOTAL_FRAMES; i++) {
+      if (i % 4 !== 0) loadOrder.push(i);
+    }
+
+    let cursor = 0;
+    const CONCURRENCY = 6;
+    const pumpQueue = () => {
+      if (disposed || cursor >= loadOrder.length) return;
+      const idx = loadOrder[cursor++];
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (disposed) return;
+        frames[idx] = img;
+        if (idx === 0 || Math.abs(idx - Math.max(0, lastDrawnIdx)) <= 4) {
+          needsRedraw = true;
+        }
+        pumpQueue();
+      };
+      img.onerror = () => {
+        if (!disposed) pumpQueue();
+      };
+      img.src = getFrameUrl(idx);
+    };
+
+    for (let c = 0; c < CONCURRENCY; c++) {
+      pumpQueue();
+    }
+
+    const findNearestLoaded = (targetIdx: number): HTMLImageElement | null => {
+      if (frames[targetIdx]) return frames[targetIdx];
+      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+        if (targetIdx - offset >= 0 && frames[targetIdx - offset]) {
+          return frames[targetIdx - offset];
+        }
+        if (targetIdx + offset < TOTAL_FRAMES && frames[targetIdx + offset]) {
+          return frames[targetIdx + offset];
+        }
+      }
+      return null;
+    };
+
     let current = 0;
     let frame = 0;
 
@@ -38,22 +130,24 @@ export const Scene01TempleHero: React.FC = () => {
       const rect = section.getBoundingClientRect();
       const range = rect.height - window.innerHeight;
       const target = range > 0 ? clamp(-rect.top / range) : 0;
-      current += (target - current) * 0.12; // eased smoothing
+      current += (target - current) * 0.14;
       const p = current;
 
-      // Scrub the temple video with the scroll (0 → 85% of duration)
-      if (video && video.duration && !video.seeking) {
-        const t = ramp(p, 0, 0.85) * (video.duration - 0.05);
-        if (Math.abs(video.currentTime - t) > 0.03) {
-          try {
-            video.currentTime = t;
-          } catch {
-            /* seeking not ready yet */
-          }
+      const frameProgress = ramp(p, 0, 0.85);
+      const targetIdx = Math.min(
+        TOTAL_FRAMES - 1,
+        Math.max(0, Math.round(frameProgress * (TOTAL_FRAMES - 1)))
+      );
+
+      if (targetIdx !== lastDrawnIdx || needsRedraw) {
+        const img = findNearestLoaded(targetIdx);
+        if (img) {
+          drawCoverFrame(ctx, img, canvas.width, canvas.height);
+          lastDrawnIdx = targetIdx;
+          needsRedraw = false;
         }
       }
 
-      // Staggered reveal: eyebrow → names → divider → date → welcome → couple
       const reveal = (el: Element | null, a: number, b: number, dist: number) => {
         if (!el) return;
         const prog = ramp(p, a, b);
@@ -83,24 +177,24 @@ export const Scene01TempleHero: React.FC = () => {
     };
     frame = requestAnimationFrame(tick);
 
-    // iOS only allows seeking after the video has been started once
-    const unlock = () => video?.play()?.then(() => video.pause()).catch(() => {});
-    window.addEventListener('touchstart', unlock, { once: true, passive: true });
-
     return () => {
+      disposed = true;
       cancelAnimationFrame(frame);
-      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('resize', syncCanvasSize);
     };
   }, [reduced]);
 
   return (
-    <section ref={sectionRef} aria-label="Opening Temple Scene" className={reduced ? 'hero hero-static' : 'hero'}>
+    <section
+      ref={sectionRef}
+      aria-label="Opening Temple Scene"
+      className={reduced ? 'hero hero-static' : 'hero'}
+    >
       <div className="hero-stage">
-        {reduced ? (
-          <img className="hero-media" src="/media/hero-poster.jpg" alt="" />
-        ) : (
-          <video ref={videoRef} className="hero-media" src="/media/hero-scrub.mp4" poster="/media/hero-poster.jpg" muted playsInline preload="metadata" aria-hidden="true" />
-        )}
+        {/* Instant first-paint poster behind canvas */}
+        <img className="hero-media" src="/media/hero-poster.jpg" alt="" aria-hidden="true" />
+        {!reduced && <canvas ref={canvasRef} className="hero-media" aria-hidden="true" />}
+
         <div className="hero-tint" />
         <div data-shade className="hero-shade" />
 
@@ -143,7 +237,9 @@ export const Scene01TempleHero: React.FC = () => {
           </p>
         </div>
 
-        <div data-hint className="hero-hint">{WEDDING_INFO.scrollPrompt}</div>
+        <div data-hint className="hero-hint">
+          {WEDDING_INFO.scrollPrompt}
+        </div>
       </div>
     </section>
   );

@@ -100,6 +100,7 @@ export const Scene04DateReveal: React.FC = () => {
   return (
     <>
       <section
+        id="scene-date"
         ref={sectionRef}
         aria-label="Wedding Date and Countdown"
         className="chapter-stone"

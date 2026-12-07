@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, MotionValue, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export const CINEMATIC_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -116,6 +116,61 @@ export const MaskedLineReveal: React.FC<MaskedLineRevealProps> = ({
         {children}
       </motion.div>
     </div>
+  );
+};
+
+interface ScrubbedWordProps {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}
+
+const ScrubbedWord: React.FC<ScrubbedWordProps> = ({ word, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.28, 1]);
+  return (
+    <motion.span style={{ opacity, display: 'inline-block', marginRight: '0.26em' }}>
+      {word}
+    </motion.span>
+  );
+};
+
+interface ScrubbedQuoteProps {
+  text: string;
+  style?: React.CSSProperties;
+}
+
+/**
+ * Scroll-scrubbed word-by-word opacity reveal (0.28 -> 1.0) as the paragraph enters view.
+ */
+export const ScrubbedQuote: React.FC<ScrubbedQuoteProps> = ({ text, style }) => {
+  const containerRef = useRef<HTMLParagraphElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 0.88', 'center 0.52'],
+  });
+
+  const words = text.split(' ');
+
+  if (shouldReduceMotion) {
+    return <p style={style}>{text}</p>;
+  }
+
+  return (
+    <p ref={containerRef} style={style}>
+      {words.map((word, idx) => {
+        const start = idx / words.length;
+        const end = Math.min(1, start + 1.5 / words.length);
+        return (
+          <ScrubbedWord
+            key={`${word}-${idx}`}
+            word={word}
+            progress={scrollYProgress}
+            range={[start, end]}
+          />
+        );
+      })}
+    </p>
   );
 };
 
