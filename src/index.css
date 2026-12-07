@@ -501,9 +501,9 @@ img {
 
 /* Scroll-driven hero */
 .hero { height: 700vh; height: 700svh; background: #183a59; color: #fffcf6; }
-.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; text-align: center; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 100lvh; overflow: hidden; text-align: center; }
 .hero-media, .hero-tint, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-tint { background: linear-gradient(180deg, rgba(24,58,89,.65), rgba(24,58,89,.1) 35%, rgba(24,58,89,.1) 65%, rgba(24,58,89,.8)); }
+.hero-tint { background: linear-gradient(180deg, rgba(16,36,56,.74) 0%, rgba(16,36,56,.24) 38%, rgba(16,36,56,.08) 68%, rgba(16,36,56,.68) 100%); }
 .hero-shade { background: #102b45; opacity: 0; }
 
 /* Invitation card — centered, mobile-robust column clear of left/right figures */

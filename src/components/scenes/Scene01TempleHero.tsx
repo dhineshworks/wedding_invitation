@@ -77,6 +77,7 @@ export const Scene01TempleHero: React.FC = () => {
     };
     syncCanvasSize();
     window.addEventListener('resize', syncCanvasSize, { passive: true });
+    window.visualViewport?.addEventListener('resize', syncCanvasSize, { passive: true });
 
     // Load frame 0 immediately, then coarse keyframes (every 4th), then remaining frames
     const loadOrder: number[] = [0];
@@ -181,6 +182,7 @@ export const Scene01TempleHero: React.FC = () => {
       disposed = true;
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', syncCanvasSize);
+      window.visualViewport?.removeEventListener('resize', syncCanvasSize);
     };
   }, [reduced]);
 
