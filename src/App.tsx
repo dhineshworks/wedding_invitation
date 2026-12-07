@@ -1,6 +1,7 @@
 import React from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
+import { BackgroundMusic } from './components/BackgroundMusic';
 import { Scene01TempleHero } from './components/scenes/Scene01TempleHero';
 import { Scene02ScrollReveal } from './components/scenes/Scene02ScrollReveal';
 import { Scene03CoupleReveal } from './components/scenes/Scene03CoupleReveal';
@@ -13,6 +14,7 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <div id="top" className="app-shell">
         <Navbar />
+        <BackgroundMusic />
         <main>
           <Scene01TempleHero />
           <Scene02ScrollReveal />

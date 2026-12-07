@@ -27,6 +27,8 @@ describe('Wedding Invitation App', () => {
     expect(screen.getByText(WEDDING_INFO.venueLocation)).toBeInTheDocument();
     expect(screen.getByText(WEDDING_INFO.welcomeHeading)).toBeInTheDocument();
     expect(screen.getByText(WEDDING_INFO.welcomeClose)).toBeInTheDocument();
+    expect(screen.getByText(WEDDING_INFO.balaWelcome)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /background wedding music/i })).toBeInTheDocument();
 
     const mapsLink = screen.getByRole('link', { name: /OPEN EXACT LOCATION/i });
     expect(mapsLink).toHaveAttribute('href', WEDDING_INFO.mapsUrl);

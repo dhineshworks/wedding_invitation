@@ -1,9 +1,9 @@
 export const WEDDING_INFO = {
-  bride: 'Aasika Kiruthika',
+  bride: 'Aasika @ Kiruthika',
   groom: 'Saravana',
-  coupleDisplay: 'Aasika Kiruthika & Saravana',
+  coupleDisplay: 'Aasika @ Kiruthika & Saravana',
   heroSubtitle: 'A Celebration of Love',
-  scrollPrompt: 'SCROLL TO DISCOVER',
+  scrollPrompt: 'SCROLL DOWN TO VIEW INVITATION',
   blessingHeading: 'WITH THE BLESSINGS OF THE DIVINE',
   blessingBody:
     'Together with our families, we joyfully invite you to celebrate the wedding of',
@@ -26,6 +26,8 @@ export const WEDDING_INFO = {
   welcomeBody:
     'With love and happiness, we invite you to celebrate our special day.',
   welcomeClose: 'YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE',
+  balaWelcome:
+    'With joyful hearts and warm smiles, Bala happily welcomes you to celebrate with us.',
   // 13 December 2026, 9:00 AM IST (Asia/Kolkata = UTC+05:30)
   ceremonyStartIso: '2026-12-13T09:00:00+05:30',
 } as const;

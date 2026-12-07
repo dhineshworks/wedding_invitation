@@ -202,6 +202,21 @@ export const Scene06FinalBlessing: React.FC = () => {
         >
           {WEDDING_INFO.welcomeClose}
         </p>
+
+        <p
+          style={{
+            margin: '1.35rem auto 0',
+            maxWidth: '540px',
+            fontFamily: 'var(--font-primary)',
+            fontSize: 'clamp(1.12rem, 2.5vw, 1.45rem)',
+            fontStyle: 'italic',
+            fontWeight: 500,
+            lineHeight: 1.6,
+            color: '#702d32',
+          }}
+        >
+          {WEDDING_INFO.balaWelcome}
+        </p>
       </div>
     </footer>
   );

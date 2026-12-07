@@ -237,9 +237,23 @@ export const Scene01TempleHero: React.FC = () => {
           </p>
         </div>
 
-        <div data-hint className="hero-hint">
-          {WEDDING_INFO.scrollPrompt}
-        </div>
+        <button
+          type="button"
+          data-hint
+          className="hero-hint"
+          onClick={() =>
+            window.scrollTo({
+              top: window.innerHeight * 0.9,
+              behavior: reduced ? 'auto' : 'smooth',
+            })
+          }
+          aria-label="Scroll down to view wedding invitation"
+        >
+          <span>{WEDDING_INFO.scrollPrompt}</span>
+          <span className="hero-hint-arrow" aria-hidden="true">
+            &#8595;
+          </span>
+        </button>
       </div>
     </section>
   );
