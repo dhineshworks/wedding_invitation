@@ -591,28 +591,31 @@ img {
 .hero-groom { right: clamp(1.5rem, 5vw, 6.5rem); }
 .hero-hint {
   position: absolute;
-  bottom: 1.5rem;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  padding: 0.6rem 1.35rem;
+  padding: 0.68rem 1.45rem;
   border-radius: 9999px;
-  background: rgba(14, 28, 46, 0.62);
+  background: rgba(14, 28, 46, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(231, 201, 106, 0.52);
+  border: 1px solid rgba(231, 201, 106, 0.6);
   font-family: var(--font-sans);
-  font-size: clamp(0.65rem, 1.6vw, 0.75rem);
+  font-size: clamp(0.64rem, 1.6vw, 0.76rem);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   color: #f6e1a4;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   z-index: 7;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 
 .hero-hint-arrow {
@@ -832,10 +835,9 @@ img {
 
 @media (max-width: 640px) {
   .hero-hint {
-    bottom: 4.25rem;
-    padding: 0.52rem 1.1rem;
+    padding: 0.58rem 1.15rem;
     font-size: 0.62rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
   }
 }
 
