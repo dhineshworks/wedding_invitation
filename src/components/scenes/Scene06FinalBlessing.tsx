@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { MessageCircle } from 'lucide-react';
 import { WEDDING_INFO } from '../../data/wedding';
 import {
   CINEMATIC_EASE,
@@ -223,6 +224,19 @@ export const Scene06FinalBlessing: React.FC = () => {
         >
           {WEDDING_INFO.balaWelcome}
         </p>
+
+        <div style={{ marginTop: '1.75rem' }}>
+          <a
+            href={WEDDING_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whatsapp-cta-btn"
+          >
+            <MessageCircle size={17} strokeWidth={2} aria-hidden="true" />
+            <span>{WEDDING_INFO.whatsappCta}</span>
+            <span className="whatsapp-cta-num">{WEDDING_INFO.whatsappNumberDisplay}</span>
+          </a>
+        </div>
 
         <div className="guest-actions">
           <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer">Add to calendar</a>

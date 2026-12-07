@@ -30,6 +30,11 @@ describe('Wedding Invitation App', () => {
     expect(screen.getByText(WEDDING_INFO.balaWelcome)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /background wedding music/i })).toBeInTheDocument();
 
+    const waLink = screen.getByRole('link', { name: /MESSAGE ON WHATSAPP/i });
+    expect(waLink).toHaveAttribute('href', WEDDING_INFO.whatsappUrl);
+    expect(waLink).toHaveAttribute('target', '_blank');
+    expect(waLink).toHaveAttribute('rel', 'noopener noreferrer');
+
     const mapsLink = screen.getByRole('link', { name: /OPEN EXACT LOCATION/i });
     expect(mapsLink).toHaveAttribute('href', WEDDING_INFO.mapsUrl);
     expect(mapsLink).toHaveAttribute('target', '_blank');

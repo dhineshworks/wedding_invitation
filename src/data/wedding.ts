@@ -28,6 +28,10 @@ export const WEDDING_INFO = {
   welcomeClose: 'YOUR PRESENCE WILL MAKE OUR CELEBRATION COMPLETE',
   balaWelcome:
     'With joyful hearts and warm smiles, Bala happily welcomes you to celebrate with us.',
+  whatsappNumberDisplay: '+91 97518 17153',
+  whatsappUrl:
+    'https://wa.me/919751817153?text=Warm%20wedding%20wishes%20for%20Aasika%20%40%20Kiruthika%20%26%20Saravana!',
+  whatsappCta: 'MESSAGE ON WHATSAPP',
   // 13 December 2026, 9:00 AM IST (Asia/Kolkata = UTC+05:30)
   ceremonyStartIso: '2026-12-13T09:00:00+05:30',
 } as const;
